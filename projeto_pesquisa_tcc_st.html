@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.2cm 2.5cm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Liberation Serif", "Times New Roman", serif;
+    font-size: 11.5pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+    text-align: justify;
+    margin: 0;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 1.6em;
+  }
+  .header .inst {
+    font-size: 10.5pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #444;
+    margin: 0;
+  }
+  .header .doc {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0.9em 0 1.1em 0;
+  }
+  .header .title {
+    font-size: 14.5pt;
+    font-weight: bold;
+    line-height: 1.35;
+    margin: 0 auto 1.1em auto;
+    max-width: 92%;
+  }
+  .meta {
+    font-size: 11pt;
+    margin: 0.15em 0;
+  }
+  .meta .label { color: #555; }
+  hr.rule {
+    border: none;
+    border-top: 1.4px solid #222;
+    margin: 1.3em 0 1.5em 0;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 1.5em 0 0.6em 0;
+    border-bottom: 0.8px solid #999;
+    padding-bottom: 0.2em;
+  }
+  h2 .num { color: #1a1a1a; }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: bold;
+    margin: 1.1em 0 0.4em 0;
+  }
+  p { margin: 0 0 0.7em 0; }
+  ul, ol { margin: 0.3em 0 0.8em 0; padding-left: 1.4em; }
+  li { margin-bottom: 0.35em; }
+  .obj-spec li { margin-bottom: 0.5em; }
+  table.cron {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin: 0.6em 0 0.9em 0;
+  }
+  table.cron th, table.cron td {
+    border: 0.8px solid #aaa;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.cron th {
+    background: #ececec;
+    font-weight: bold;
+  }
+  table.cron td.fase { white-space: nowrap; font-weight: bold; }
+  .refs p {
+    margin: 0 0 0.6em 0;
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  .footer-note {
+    margin-top: 2.2em;
+    padding-top: 0.6em;
+    border-top: 0.6px solid #bbb;
+    font-size: 8.5pt;
+    color: #777;
+    text-align: center;
+    font-family: "Liberation Sans", Arial, sans-serif;
+  }
+  strong { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="inst">Universidade de São Paulo &middot; ICMC<br>MBA em Ciências de Dados</p>
+  <p class="doc">Projeto de Pesquisa</p>
+  <p class="title">Previsão de Uso de Dinheiro em Espécie: Modelagem Preditiva de Séries Temporais Multivariadas para Estratégias de Resiliência Operacional no Transporte de Valores</p>
+  <p class="meta"><span class="label">Aluno:</span> Allan Eric Jepsen</p>
+  <p class="meta"><span class="label">Orientador:</span> Prof. Dr. Roberto F. Ausas</p>
+</div>
+
+<hr class="rule">
+
+<h2><span class="num">1.</span>&ensp;Justificativa e Importância</h2>
+
+<p>A digitalização dos meios de pagamento &mdash; cartões, carteiras digitais, transferências instantâneas e moedas digitais de bancos centrais (CBDCs) &mdash; alimenta a hipótese recorrente de uma transição rápida e linear rumo a uma economia <em>cashless</em>. Contudo, a evidência empírica internacional contradiz essa narrativa simplista. Bech et al. (2018), em análise para o BIS, concluem que, apesar da expansão dos pagamentos eletrônicos, há pouca evidência de abandono do dinheiro físico, cuja demanda inclusive cresceu na maioria das economias avançadas após a crise financeira de 2008. Jobst e Stix (2017) documentam um &ldquo;surpreendente retorno&rdquo; do dinheiro em espécie na maioria de 72 economias, com aumento que modelos tradicionais de demanda por moeda &mdash; baseados em juros e PIB &mdash; explicam apenas parcialmente.</p>
+
+<p>Essa heterogeneidade entre países tem consequências econômicas concretas para o setor de gestão e transporte de valores (<em>cash-in-transit</em>), cuja operação depende diretamente do volume de numerário em circulação. Decisões de investimento em rede de distribuição, dimensionamento de frota, alocação de capital e diversificação de serviços exigem antecipar, por mercado, se a trajetória do uso de dinheiro é de estabilidade, transição acelerada ou dependência persistente. A ausência de um instrumento preditivo quantitativo e reprodutível expõe a operação a decisões reativas e a riscos de obsolescência ou de subdimensionamento.</p>
+
+<p>O presente projeto justifica-se por endereçar essa lacuna com uma abordagem orientada a dados: construir um modelo preditivo do uso de dinheiro em espécie, comparável entre 23 economias da América do Sul, América Central e Europa/Oceania, a partir de indicadores macroeconômicos, tecnológicos e de inclusão financeira oriundos de fontes oficiais e auditáveis (Banco Mundial, BIS/CPMI, OIT e Global Findex). A relevância acadêmica reside em testar empiricamente, por aprendizado de máquina, os determinantes da demanda por numerário; a relevância aplicada está em fundamentar estratégias de resiliência e diversificação operacional baseadas em evidência.</p>
+
+<h2><span class="num">2.</span>&ensp;Objetivos</h2>
+
+<h3>2.1 Objetivo Geral</h3>
+<p>Desenvolver e validar um modelo preditivo, baseado em aprendizado de máquina, capaz de estimar o uso de dinheiro em espécie (moeda em circulação) por país, a partir de indicadores macroeconômicos, tecnológicos e de inclusão financeira, e classificar mercados segundo seu perfil de demanda para orientar estratégias de resiliência operacional.</p>
+
+<h3>2.2 Objetivos Específicos</h3>
+<ol class="obj-spec" type="a">
+  <li>Consolidar, via APIs públicas (Banco Mundial, BIS/CPMI, OIT e Global Findex), uma base integrada e reprodutível de séries temporais para 23 países no período 2000&ndash;2023, normalizando o uso de dinheiro em valores relativos (p. ex., moeda em circulação como percentual do PIB) para garantir comparabilidade entre economias de escalas distintas;</li>
+  <li>Aplicar engenharia de atributos sensível à estrutura temporal &mdash; defasagens (<em>lags</em>), médias móveis, variações interanuais (YoY) e detecção de pontos de inflexão da curva em S de transição digital &mdash; e treinar modelos de regressão (Random Forest e Gradient Boosting) com validação temporal (<em>TimeSeriesSplit</em>) para evitar vazamento de dados;</li>
+  <li>Extrair a importância dos atributos (<em>feature importance</em>) para identificar os principais determinantes da demanda por numerário e segmentar os países em clusters estratégicos (<em>cash-stable</em>, transição acelerada e <em>cash-dependent</em>), traduzindo os resultados em recomendações de diversificação e dimensionamento operacional.</li>
+</ol>
+
+<h2><span class="num">3.</span>&ensp;Metodologia</h2>
+
+<p>O trabalho adota a metodologia <strong>CRISP-DS</strong> (adaptação cíclica do CRISP-DM para projetos de ciência de dados), organizada em etapas iterativas:</p>
+
+<h3>3.1 Entendimento do Negócio e dos Dados</h3>
+<p>Definição da variável-alvo &mdash; moeda em circulação (<em>currency in circulation</em>), extraída das estatísticas do BIS/CPMI (Red Book) &mdash; e mapeamento dos indicadores explicativos: PIB, investimento direto estrangeiro e população (Banco Mundial); penetração de internet e usuários de telefonia móvel (ITU via Banco Mundial); informalidade do mercado de trabalho (OIT); e indicadores de inclusão financeira e pagamentos digitais (Global Findex 2021).</p>
+
+<h3>3.2 Preparação e Engenharia de Atributos</h3>
+<p>Unificação das fontes em um <em>master dataframe</em> por meio de <code>wbgapi</code> e <code>pandas</code>, resultando em painel longitudinal país&ndash;ano com cerca de 553 observações. Transformação em valores relativos para comparabilidade; criação de defasagens, médias móveis (janelas de 3 e 6 períodos) e variações interanuais; tratamento de valores ausentes e detecção de inflexão na transição digital.</p>
+
+<h3>3.3 Modelagem</h3>
+<p>O problema é formulado como regressão de série temporal multivariada. Serão treinados modelos de <em>ensemble</em> baseados em árvores &mdash; Random Forest (Breiman, 2001) e Gradient Boosting (Friedman, 2001) &mdash; implementados em scikit-learn (Pedregosa et al., 2011). A validação emprega <em>TimeSeriesSplit</em> em vez de partição aleatória, preservando a ordem temporal e evitando <em>data leakage</em>.</p>
+
+<h3>3.4 Avaliação e Interpretação</h3>
+<p>Desempenho aferido por MAE, RMSE e R&sup2; em janelas de validação sucessivas. A interpretabilidade é obtida via <em>feature importance</em> e análise de dependência parcial, identificando os <em>drivers</em> de cada mercado. Os países são então agrupados em clusters estratégicos conforme a trajetória prevista de uso de dinheiro.</p>
+
+<h3>3.5 Reprodutibilidade</h3>
+<p>Todo o pipeline &mdash; coleta via API, transformação, treino e avaliação &mdash; é versionado e parametrizado, assegurando reprodução integral a partir das fontes oficiais.</p>
+
+<h2><span class="num">4.</span>&ensp;Cronograma</h2>
+
+<table class="cron">
+  <thead>
+    <tr><th style="width:22%">Fase</th><th style="width:58%">Atividade</th><th style="width:20%">Período (meses)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="fase">Fase 1</td><td>Revisão da literatura e entendimento do negócio</td><td>Mês 1&ndash;2</td></tr>
+    <tr><td class="fase">Fase 2</td><td>Coleta e consolidação das bases via API (master dataframe)</td><td>Mês 2&ndash;3</td></tr>
+    <tr><td class="fase">Fase 3</td><td>Análise exploratória e engenharia de atributos</td><td>Mês 3&ndash;5</td></tr>
+    <tr><td class="fase">Fase 4</td><td>Treinamento e ajuste dos modelos (validação temporal)</td><td>Mês 5&ndash;7</td></tr>
+    <tr><td class="fase">Fase 5</td><td>Avaliação, interpretação e clusterização de mercados</td><td>Mês 7&ndash;9</td></tr>
+    <tr><td class="fase">Fase 6</td><td>Recomendações estratégicas e redação do TCC</td><td>Mês 9&ndash;11</td></tr>
+    <tr><td class="fase">Fase 7</td><td>Revisão final, defesa e entrega</td><td>Mês 11&ndash;12</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">5.</span>&ensp;Resultados e Impactos Esperados</h2>
+
+<p>Espera-se entregar um modelo preditivo validado, com erro aceitável em janelas temporais sucessivas, capaz de estimar o uso de dinheiro em espécie por país e de ranquear os determinantes dessa demanda. Como subproduto, a segmentação dos 23 mercados em clusters estratégicos (<em>cash-stable</em>, transição acelerada e <em>cash-dependent</em>) oferecerá um instrumento direto de apoio à decisão.</p>
+
+<p>Os impactos esperados são: <strong>(i) acadêmico</strong> &mdash; evidência empírica, por aprendizado de máquina, sobre os determinantes da demanda por numerário em economias heterogêneas, dialogando com a literatura que contesta a tese do declínio linear do dinheiro; <strong>(ii) aplicado</strong> &mdash; fundamentação quantitativa para estratégias de diversificação, dimensionamento de rede e alocação de capital no setor de transporte de valores; e <strong>(iii) metodológico</strong> &mdash; um pipeline reprodutível, baseado exclusivamente em fontes oficiais e APIs públicas, replicável para outros mercados e horizontes temporais.</p>
+
+<h2><span class="num">6.</span>&ensp;Referências</h2>
+
+<div class="refs">
+<p>BANK FOR INTERNATIONAL SETTLEMENTS (BIS). <em>Statistics on payments and financial market infrastructures (Red Book)</em>. Committee on Payments and Market Infrastructures (CPMI). Basileia: BIS, 2023.</p>
+
+<p>BECH, M. L.; FARUQUI, U.; OUGAARD, F.; PICILLO, C. Payments are a-changin&rsquo; but cash still rules. <em>BIS Quarterly Review</em>, Basileia, mar. 2018.</p>
+
+<p>BREIMAN, L. Random Forests. <em>Machine Learning</em>, v. 45, n. 1, p. 5&ndash;32, 2001.</p>
+
+<p>DEMIRG&Uuml;&Ccedil;-KUNT, A.; KLAPPER, L.; SINGER, D.; ANSAR, S. <em>The Global Findex Database 2021</em>: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Washington, DC: World Bank, 2022.</p>
+
+<p>FRIEDMAN, J. H. Greedy Function Approximation: A Gradient Boosting Machine. <em>The Annals of Statistics</em>, v. 29, n. 5, p. 1189&ndash;1232, 2001.</p>
+
+<p>JOBST, C.; STIX, H. <em>Doomed to Disappear? The Surprising Return of Cash Across Time and Across Countries</em>. CEPR Discussion Paper No. 12327. Londres: Centre for Economic Policy Research, 2017.</p>
+
+<p>KHIAONARONG, T.; HUMPHREY, D. <em>Cash Use Across Countries and the Demand for Central Bank Digital Currency</em>. IMF Working Paper WP/19/46. Washington, DC: International Monetary Fund, 2019.</p>
+
+<p>PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, v. 12, p. 2825&ndash;2830, 2011.</p>
+
+<p>ROGOFF, K. S. <em>The Curse of Cash</em>. Princeton: Princeton University Press, 2016.</p>
+</div>
+
+<div class="footer-note">
+Co-autoria: Claude Opus 4.6 &mdash; Anthropic
+</div>
+
+</body>
+</html>
